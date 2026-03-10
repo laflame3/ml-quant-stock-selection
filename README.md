@@ -237,16 +237,6 @@ jupyter notebook notebooks/04_backtest_results.ipynb
 - [ ] 模型对比分析
 - [ ] SHAP 解释性分析
 - [ ] 可视化报告生成
-
----
-
-## 📧 联系方式
-
-- **作者**: Travis Li (李彦羲)
-- **邮箱**: li-yanxi@sjtu.edu.cn
-- **GitHub**: [@laflame3](https://github.com/laflame3)
-- **LinkedIn**: [待补充]
-
 ---
 
 ## 📄 引用
