@@ -237,20 +237,6 @@ jupyter notebook notebooks/04_backtest_results.ipynb
 - [ ] 模型对比分析
 - [ ] SHAP 解释性分析
 - [ ] 可视化报告生成
----
-
-## 📄 引用
-
-如果本项目对你有帮助，欢迎引用：
-
-```bibtex
-@software{li2024_ml_quant,
-  title = {ML Quantitative Stock Selection Research},
-  author = {Li, Yanxi},
-  year = {2025},
-  url = {https://github.com/laflame3/ml-quant-stock-selection}
-}
-```
 
 ---
 
