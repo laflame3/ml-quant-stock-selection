@@ -5,8 +5,9 @@ A leakage-aware, reproducible baseline for cross-sectional stock-selection resea
 ## Current status
 
 This repository is being rebuilt from a research scaffold into a verifiable experiment. The
-current P0 pipeline includes deterministic synthetic panel data, trailing factors, chronological
-train/validation/test splits, a Ridge baseline, a cost-aware Top-N portfolio, tests, and CI.
+current pipeline includes deterministic synthetic panel data, trailing factors, chronological
+train/validation/test splits, validation-only selection between Ridge and Random Forest, a
+cost-aware non-overlapping Top-N evaluation, cross-sectional IC metrics, tests, and CI.
 
 The synthetic run proves that the software pipeline works; it does **not** demonstrate investment
 performance. Earlier README figures such as IC, annualized return, and Sharpe were not backed by
@@ -28,8 +29,9 @@ uv run ml-quant validate --config configs/baseline.yaml
 uv run ml-quant run --config configs/baseline.yaml --output results/smoke
 ```
 
-The run writes `metrics.json` and `portfolio_returns.csv`. Generated results are ignored until a
-canonical market-data experiment is reviewed and deliberately committed.
+The run writes `metrics.json`, `portfolio_returns.csv`, `daily_ic.csv`, and
+`test_predictions.csv`. Generated results are ignored until a canonical market-data experiment is
+reviewed and deliberately committed.
 
 ## Methodological contract
 
@@ -37,6 +39,8 @@ canonical market-data experiment is reviewed and deliberately committed.
 - Labels use explicitly forward returns.
 - Splits are chronological.
 - Imputation and scaling are fitted on training data only through a scikit-learn pipeline.
+- Model selection uses validation mean Rank IC; the test period is untouched during selection.
+- Rebalance observations are spaced by the forward-return horizon to avoid overlapping PnL periods.
 - Portfolio results include turnover-based transaction costs.
 - CI uses deterministic synthetic data and does not require API credentials.
 

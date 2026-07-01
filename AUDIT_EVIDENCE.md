@@ -19,3 +19,7 @@ uv run ml-quant run --config configs/baseline.yaml --output results/smoke
 The included baseline uses deterministic synthetic data exclusively. Its metrics verify the
 pipeline and are not evidence of investment performance. Market-data provenance and a genuine
 out-of-sample experiment remain required before publishing research results.
+
+P1 adds validation-only model selection, daily IC/Rank IC, an equal-weight benchmark, explicit
+non-overlapping holding periods, and prediction artifacts. These remain synthetic software
+evidence rather than market-performance evidence.

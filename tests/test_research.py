@@ -12,4 +12,7 @@ def test_baseline_writes_structured_results(tmp_path) -> None:
     assert (tmp_path / "metrics.json").exists()
     assert (tmp_path / "portfolio_returns.csv").exists()
     saved = json.loads((tmp_path / "metrics.json").read_text(encoding="utf-8"))
-    assert saved["model"] == "ridge"
+    assert saved["selected_model"] in {"ridge", "random_forest"}
+    assert "validation_mean_rank_ic" in saved
+    assert (tmp_path / "daily_ic.csv").exists()
+    assert (tmp_path / "test_predictions.csv").exists()
