@@ -4,9 +4,13 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
-  test:
+  quality:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
@@ -18,7 +22,11 @@ jobs:
           enable-cache: true
       - run: uv python install 3.11
       - run: uv sync --locked --group dev
+      - run: uv run ruff format --check src tests scripts
       - run: uv run ruff check .
-      - run: uv run pytest -q
+      - run: uv run mypy
+      - run: uv run pytest --cov=ml_quant --cov-report=term-missing --cov-fail-under=85
       - run: uv run ml-quant validate --config configs/baseline.yaml
-      - run: uv run ml-quant run --config configs/baseline.yaml --output results/smoke
+      - run: uv run ml-quant run --config configs/baseline.yaml --output results/ci
+      - shell: bash
+        run: git diff --exit-code

@@ -1,0 +1,13 @@
+seed: 7
+data_kind: synthetic
+periods: 180
+assets: 8
+train_fraction: 0.60
+validation_fraction: 0.20
+horizon: 5
+top_n: 2
+models: [ridge, random_forest]
+costs:
+  commission_bps: 3.0
+  stamp_duty_bps: 5.0
+  slippage_bps: 5.0

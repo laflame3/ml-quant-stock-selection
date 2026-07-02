@@ -48,6 +48,8 @@ data/cache/
 
 # Results
 results/smoke*/
+results/ci/
+results/sensitivity/top*/
 results/performance/*.csv
 results/charts/*.png
 results/charts/*.html
@@ -62,6 +64,7 @@ checkpoints/
 # Logs
 logs/
 *.log
+.coverage
 
 # OS
 .DS_Store
