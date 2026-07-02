@@ -47,6 +47,7 @@ data/cache/
 *.parquet
 
 # Results
+results/smoke*/
 results/performance/*.csv
 results/charts/*.png
 results/charts/*.html

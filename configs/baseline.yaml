@@ -1,0 +1,8 @@
+seed: 7
+periods: 180
+assets: 8
+train_fraction: 0.6
+validation_fraction: 0.2
+horizon: 5
+top_n: 2
+transaction_cost_bps: 10.0
