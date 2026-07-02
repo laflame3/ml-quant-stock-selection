@@ -1,5 +1,5 @@
 {
-  "git_sha": "e54b93b17674b0104860eb0ff8a890c7bc3b19ad",
+  "git_sha": "0f99a21ce3231f8d515401b94400e44147ebbc52",
   "python": "3.11.15",
   "pandas": "2.3.3",
   "numpy": "2.4.6",
@@ -7,7 +7,7 @@
   "config": {
     "seed": 7,
     "data_path": "data/sample/qlib_csi300_2018_2019.csv",
-    "data_sha256": "fa00e05f6d3180ada83b189d7958e0341fd7de9b59fcc76f36c2a2d7146e8e50",
+    "data_sha256": "78e78e3a72c4b2fb279ba7ff3f82c1a7f6bed22e76453be13111071070c22c16",
     "data_kind": "market_sample",
     "periods": 180,
     "assets": 15,
@@ -26,5 +26,5 @@
       "hist_gradient_boosting"
     ]
   },
-  "data_sha256": "fa00e05f6d3180ada83b189d7958e0341fd7de9b59fcc76f36c2a2d7146e8e50"
+  "data_sha256": "78e78e3a72c4b2fb279ba7ff3f82c1a7f6bed22e76453be13111071070c22c16"
 }

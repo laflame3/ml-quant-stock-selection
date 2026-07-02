@@ -1,6 +1,6 @@
 {
   "data_kind": "historical market sample; research/education only",
-  "data_sha256": "fa00e05f6d3180ada83b189d7958e0341fd7de9b59fcc76f36c2a2d7146e8e50",
+  "data_sha256": "78e78e3a72c4b2fb279ba7ff3f82c1a7f6bed22e76453be13111071070c22c16",
   "execution_contract": "features at close t; enter open t+1; exit open t+1+horizon",
   "split_contract": "chronological with labels purged at validation and test boundaries",
   "model_selection": "highest validation mean rank IC; test untouched during selection",
@@ -22,7 +22,7 @@
   "config": {
     "seed": 7,
     "data_path": "data/sample/qlib_csi300_2018_2019.csv",
-    "data_sha256": "fa00e05f6d3180ada83b189d7958e0341fd7de9b59fcc76f36c2a2d7146e8e50",
+    "data_sha256": "78e78e3a72c4b2fb279ba7ff3f82c1a7f6bed22e76453be13111071070c22c16",
     "data_kind": "market_sample",
     "periods": 180,
     "assets": 15,
