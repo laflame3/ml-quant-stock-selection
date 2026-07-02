@@ -1,0 +1,81 @@
+{
+  "data_kind": "historical market sample; research/education only",
+  "data_sha256": "78e78e3a72c4b2fb279ba7ff3f82c1a7f6bed22e76453be13111071070c22c16",
+  "execution_contract": "features at close t; enter open t+1; exit open t+1+horizon",
+  "split_contract": "chronological with labels purged at validation and test boundaries",
+  "model_selection": "highest validation mean rank IC; test untouched during selection",
+  "validation_mean_rank_ic": {
+    "ridge": 0.07953296703296701,
+    "random_forest": -0.011290293859756115,
+    "hist_gradient_boosting": -0.019304629025712564
+  },
+  "selected_model": "ridge",
+  "features": [
+    "momentum_5",
+    "momentum_20",
+    "momentum_60",
+    "volatility_20",
+    "volatility_60",
+    "volume_ratio_5_20",
+    "intraday_reversal"
+  ],
+  "config": {
+    "seed": 7,
+    "data_path": "data/sample/qlib_csi300_2018_2019.csv",
+    "data_sha256": "78e78e3a72c4b2fb279ba7ff3f82c1a7f6bed22e76453be13111071070c22c16",
+    "data_kind": "market_sample",
+    "periods": 180,
+    "assets": 15,
+    "train_fraction": 0.6,
+    "validation_fraction": 0.2,
+    "horizon": 5,
+    "top_n": 3,
+    "costs": {
+      "commission_bps": 3.0,
+      "stamp_duty_bps": 5.0,
+      "slippage_bps": 5.0
+    },
+    "models": [
+      "ridge",
+      "random_forest",
+      "hist_gradient_boosting"
+    ]
+  },
+  "train_end": "2019-04-08",
+  "validation_start": "2019-04-17",
+  "test_start": "2019-08-19",
+  "test_end": "2019-12-31",
+  "test_mean_rank_ic": -0.06008403361344537,
+  "ic": {
+    "observations": 85,
+    "mean_ic": -0.09247703426284265,
+    "mean_rank_ic": -0.06008403361344537,
+    "rank_icir": -0.2262950325220938
+  },
+  "portfolio": {
+    "observations": 17,
+    "total_return": -0.09405186495257867,
+    "cagr": -0.2538536723262297,
+    "annualized_volatility": 0.20469004328440113,
+    "annualized_sharpe": -1.3290992117302038,
+    "max_drawdown": -0.16191704144024865,
+    "win_rate": 0.47058823529411764,
+    "total_cost": 0.0182,
+    "average_turnover": 1.0196078431372548
+  },
+  "equal_weight_benchmark": {
+    "observations": 17,
+    "total_return": -0.013660253516762255,
+    "cagr": -0.03995756262812611,
+    "annualized_volatility": 0.1346911537261783,
+    "annualized_sharpe": -0.2396964041524272,
+    "max_drawdown": -0.06614205682821894,
+    "win_rate": 0.4117647058823529,
+    "total_cost": 0.0021,
+    "average_turnover": 0.11764705882352941
+  },
+  "cash_benchmark_total_return": 0.0,
+  "excess_total_return": -0.08039161143581641,
+  "walk_forward_folds": 3,
+  "walk_forward_mean_rank_ic": 0.017091836734693878
+}

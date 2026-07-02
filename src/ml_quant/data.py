@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import hashlib
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -27,6 +30,22 @@ def validate_panel(data: pd.DataFrame) -> pd.DataFrame:
     if (panel["low"] > panel[["open", "close", "high"]].min(axis=1)).any():
         raise ValueError("low is inconsistent with OHLC")
     return panel
+
+
+def sha256_file(path: str | Path) -> str:
+    """Hash tabular text after canonicalizing Git/OS newline differences."""
+    content = Path(path).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(content).hexdigest()
+
+
+def load_market_panel(path: str | Path, expected_sha256: str | None = None) -> pd.DataFrame:
+    source = Path(path)
+    if not source.exists():
+        raise FileNotFoundError(f"market sample not found: {source}")
+    actual = sha256_file(source)
+    if expected_sha256 and actual.lower() != expected_sha256.lower():
+        raise ValueError(f"data checksum mismatch: expected {expected_sha256}, got {actual}")
+    return validate_panel(pd.read_csv(source))
 
 
 def make_synthetic_panel(periods: int = 180, assets: int = 8, seed: int = 7) -> pd.DataFrame:

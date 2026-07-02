@@ -23,6 +23,6 @@ def test_higher_cost_reduces_return() -> None:
     high_cost = low_cost.copy()
     high_cost["net_return"] -= 0.005
     high_cost["cost"] = 0.005
-    assert return_summary(high_cost, 52)["total_return"] < return_summary(low_cost, 52)[
-        "total_return"
-    ]
+    assert (
+        return_summary(high_cost, 52)["total_return"] < return_summary(low_cost, 52)["total_return"]
+    )

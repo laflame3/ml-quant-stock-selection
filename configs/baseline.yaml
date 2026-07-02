@@ -1,8 +1,18 @@
 seed: 7
+data_kind: market_sample
+data_path: data/sample/qlib_csi300_2018_2019.csv
+data_sha256: 78e78e3a72c4b2fb279ba7ff3f82c1a7f6bed22e76453be13111071070c22c16
 periods: 180
-assets: 8
-train_fraction: 0.6
-validation_fraction: 0.2
+assets: 15
+train_fraction: 0.60
+validation_fraction: 0.20
 horizon: 5
-top_n: 2
-transaction_cost_bps: 10.0
+top_n: 3
+models:
+  - ridge
+  - random_forest
+  - hist_gradient_boosting
+costs:
+  commission_bps: 3.0
+  stamp_duty_bps: 5.0
+  slippage_bps: 5.0

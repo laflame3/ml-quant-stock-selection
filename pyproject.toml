@@ -16,13 +16,19 @@ dependencies = [
   "scikit-learn>=1.5,<2",
 ]
 
+[project.optional-dependencies]
+data = ["tables>=3.10,<4"]
+
 [project.scripts]
 ml-quant = "ml_quant.cli:main"
 
 [dependency-groups]
 dev = [
+  "mypy>=1.16,<2",
   "pytest>=8,<9",
+  "pytest-cov>=6,<8",
   "ruff>=0.12,<1",
+  "types-PyYAML>=6,<7",
 ]
 
 [tool.setuptools.packages.find]
@@ -31,17 +37,24 @@ include = ["ml_quant*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra"
+addopts = "-ra --strict-markers"
 
 [tool.ruff]
 target-version = "py311"
 line-length = 100
 extend-exclude = [
-  "src/backtest",
-  "src/models",
-  "src/data_loader.py",
-  "src/factors.py",
+  "legacy",
 ]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/ml_quant/reporting.py" = ["E501"] # literal SVG markup is clearer unwrapped
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["ml_quant"]
+disallow_untyped_defs = true
+warn_unused_ignores = true
+ignore_missing_imports = true
