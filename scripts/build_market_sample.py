@@ -10,12 +10,17 @@ import pandas as pd
 REVISION = "8fb23983607c36b8c617d872e79336243f307a9d"
 URL = f"https://huggingface.co/datasets/glpltm/qlib_csi300/resolve/{REVISION}/daily_pv_debug.h5"
 UPSTREAM_SHA256 = "03816baa04a9ccefeaca8ccd6968c30f6a9a879330ae496d6fa19d6cd3208ebc"
-OUTPUT_SHA256 = "fa00e05f6d3180ada83b189d7958e0341fd7de9b59fcc76f36c2a2d7146e8e50"
+OUTPUT_SHA256 = "78e78e3a72c4b2fb279ba7ff3f82c1a7f6bed22e76453be13111071070c22c16"
 OUTPUT = Path("data/sample/qlib_csi300_2018_2019.csv")
 
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def canonical_text_sha256(path: Path) -> str:
+    content = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(content).hexdigest()
 
 
 def main() -> None:
@@ -43,7 +48,7 @@ def main() -> None:
         sample = sample.sort_values(["date", "asset"])
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         sample.to_csv(OUTPUT, index=False, float_format="%.8f")
-    if sha256(OUTPUT) != OUTPUT_SHA256:
+    if canonical_text_sha256(OUTPUT) != OUTPUT_SHA256:
         raise RuntimeError("derived sample checksum mismatch")
     print(f"wrote {OUTPUT} ({len(sample)} rows, {len(assets)} assets)")
 

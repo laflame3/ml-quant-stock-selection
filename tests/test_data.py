@@ -23,3 +23,11 @@ def test_checksum_mismatch_is_rejected(tmp_path) -> None:
     assert len(sha256_file(path)) == 64
     with pytest.raises(ValueError, match="checksum mismatch"):
         load_market_panel(path, "0" * 64)
+
+
+def test_tabular_checksum_is_newline_independent(tmp_path) -> None:
+    lf = tmp_path / "lf.csv"
+    crlf = tmp_path / "crlf.csv"
+    lf.write_bytes(b"a,b\n1,2\n")
+    crlf.write_bytes(b"a,b\r\n1,2\r\n")
+    assert sha256_file(lf) == sha256_file(crlf)

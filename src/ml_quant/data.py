@@ -33,11 +33,9 @@ def validate_panel(data: pd.DataFrame) -> pd.DataFrame:
 
 
 def sha256_file(path: str | Path) -> str:
-    digest = hashlib.sha256()
-    with Path(path).open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    """Hash tabular text after canonicalizing Git/OS newline differences."""
+    content = Path(path).read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(content).hexdigest()
 
 
 def load_market_panel(path: str | Path, expected_sha256: str | None = None) -> pd.DataFrame:
