@@ -22,9 +22,13 @@ uv run ml-quant sensitivity --config configs/baseline.yaml --output results/sens
 uv run --extra data python scripts/build_market_sample.py
 ```
 
-Observed local review: 21 tests passed, 95% package coverage, Ruff and mypy
+Observed local review: 21 tests passed, 95.29% package coverage, Ruff and mypy
 passed, the market sample validated as 7,305 rows / 15 assets, and rebuilding
 the sample produced no Git diff.
+
+A fresh local clone of commit `363e118e7fc0ee0f6790a8e9020a67a54ef5b4e1`
+then passed the locked install, formatting, lint, typing, coverage, validation,
+market smoke run, and final clean-tree assertion.
 
 ## Claim-to-artifact map
 
