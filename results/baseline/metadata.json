@@ -1,0 +1,30 @@
+{
+  "git_sha": "e54b93b17674b0104860eb0ff8a890c7bc3b19ad",
+  "python": "3.11.15",
+  "pandas": "2.3.3",
+  "numpy": "2.4.6",
+  "scikit_learn": "1.9.0",
+  "config": {
+    "seed": 7,
+    "data_path": "data/sample/qlib_csi300_2018_2019.csv",
+    "data_sha256": "fa00e05f6d3180ada83b189d7958e0341fd7de9b59fcc76f36c2a2d7146e8e50",
+    "data_kind": "market_sample",
+    "periods": 180,
+    "assets": 15,
+    "train_fraction": 0.6,
+    "validation_fraction": 0.2,
+    "horizon": 5,
+    "top_n": 3,
+    "costs": {
+      "commission_bps": 3.0,
+      "stamp_duty_bps": 5.0,
+      "slippage_bps": 5.0
+    },
+    "models": [
+      "ridge",
+      "random_forest",
+      "hist_gradient_boosting"
+    ]
+  },
+  "data_sha256": "fa00e05f6d3180ada83b189d7958e0341fd7de9b59fcc76f36c2a2d7146e8e50"
+}
