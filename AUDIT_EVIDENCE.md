@@ -30,6 +30,12 @@ A fresh local clone of commit `363e118e7fc0ee0f6790a8e9020a67a54ef5b4e1`
 then passed the locked install, formatting, lint, typing, coverage, validation,
 market smoke run, and final clean-tree assertion.
 
+Remote GitHub Actions run
+[`28570515480`](https://github.com/laflame3/ml-quant-stock-selection/actions/runs/28570515480)
+passed the same gates on Ubuntu and Windows. The preceding run caught a genuine
+CRLF/LF checksum mismatch; the fix canonicalizes tabular newlines before hashing
+and adds a regression test rather than weakening checksum enforcement.
+
 ## Claim-to-artifact map
 
 | Claim | Evidence |
@@ -56,5 +62,4 @@ simple factors fail on this sample, not evidence of alpha.
 
 Point-in-time membership, survivorship, suspensions, price limits, T+1 sale
 constraints, lot sizing, and market impact remain outside the sample's evidence
-boundary and are disclosed in the README. Remote GitHub Actions status cannot be
-claimed until this local branch is pushed.
+boundary and are disclosed in the README.
